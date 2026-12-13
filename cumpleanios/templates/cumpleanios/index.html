@@ -8,79 +8,80 @@
 </head>
 <body class="bg-light">
 
-    <div class="container mt-5">
-        <div class="row justify-content-center">
-            <div class="col-md-6">
-                <div class="card shadow-sm">
-                    <div class="card-header bg-success text-white">
-                        <h4 class="mb-0">Calcular Cumpleaños</h4>
-                    </div>
-                    <div class="card-body">
-                        {% if error %}
-                            <div class="alert alert-danger" role="alert">
-                                {{ error }}
-                            </div>
-                        {% endif %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-header bg-success text-white">
+                    <h4 class="mb-0">Calcular Cumpleaños</h4>
+                </div>
+                <div class="card-body">
+                    {% if error %}
+                        <div class="alert alert-danger" role="alert">
+                            {{ error }}
+                        </div>
+                    {% endif %}
 
-                        <form method="POST" action="">
-                            {% csrf_token %}
-                            <div class="mb-3">
-                                <label for="nombre" class="form-label">Nombre completo:</label>
-                                <input
-                                    type="text"
-                                    class="form-control"
-                                    id="nombre"
-                                    name="nombre"
-                                    value="{{ nombre|default:'' }}"
-                                    required
-                                    placeholder="Ingrese su nombre"
-                                >
+                    <form method="POST" action="">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="nombre" class="form-label">Nombre completo:</label>
+                            <input
+                                type="text"
+                                class="form-control"
+                                id="nombre"
+                                name="nombre"
+                                value="{{ nombre|default:'' }}"
+                                required
+                                placeholder="Ingrese su nombre"
+                            >
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="fecha_nacimiento" class="form-label">Fecha de nacimiento:</label>
+                            <input
+                                type="date"
+                                class="form-control"
+                                id="fecha_nacimiento"
+                                name="fecha_nacimiento"
+                                required
+                            >
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-success">Calcular edad</button>
+                        </div>
+                    </form>
+
+                    {% if procesado %}
+                        <hr class="my-4">
+                        <div class="resultado text-center">
+                            <div class="alert alert-info">
+                                <h5 class="mb-0">Hola, <strong>{{ nombre }}</strong>. Tienes <strong>{{ edad }}</strong> años.</h5>
                             </div>
 
-                            <div class="mb-3">
-                                <label for="fecha_nacimiento" class="form-label">Fecha de nacimiento:</label>
-                                <input
-                                    type="date"
-                                    class="form-control"
-                                    id="fecha_nacimiento"
-                                    name="fecha_nacimiento"
-                                    required
-                                >
-                            </div>
-
-                            <div class="d-grid">
-                                <button type="submit" class="btn btn-success">Calcular edad</button>
-                            </div>
-                        </form>
-
-                        {% if procesado %}
-                            <hr class="my-4">
-                            <div class="resultado text-center">
-                                {% if es_cumpleanios %}
-                                    <div class="alert alert-info">
-                                        <h5>Hola, <strong>{{ nombre }}</strong>. Tienes <strong>{{ edad }}</strong> años.</h5>
-                                    </div>
-                                    <p class="fw-bold text-secondary">Cuenta regresiva:</p>
-                                    <ul class="list-group list-group-flush mb-3">
-                                        {% for numero in cuenta_regresiva %}
-                                            <li class="list-group-item">{{ numero }}</li>
-                                        {% endfor %}
-                                    </ul>
-                                    <div class="alert alert-success fs-4 fw-bold" role="alert">
-                                        ¡Feliz cumpleaños!
-                                    </div>
-                                {% else %}
-                                    <div class="alert alert-warning fs-5 fw-semibold" role="alert">
-                                        Buena suerte para la próxima.
-                                    </div>
-                                {% endif %}
-                            </div>
-                        {% endif %}
-                    </div>
+                            {% if es_cumpleanios %}
+                                <p class="fw-bold text-secondary">Cuenta regresiva:</p>
+                                <ul class="list-group list-group-flush mb-3">
+                                    {% for numero in cuenta_regresiva %}
+                                        <li class="list-group-item">{{ numero }}</li>
+                                    {% endfor %}
+                                </ul>
+                                <div class="alert alert-success fs-4 fw-bold mb-0" role="alert">
+                                    ¡Feliz cumpleaños!
+                                </div>
+                            {% else %}
+                                <div class="alert alert-warning fs-5 fw-semibold mb-0" role="alert">
+                                    Buena suerte para la próxima.
+                                </div>
+                            {% endif %}
+                        </div>
+                    {% endif %}
                 </div>
             </div>
         </div>
     </div>
+</div>
 
 </body>
 </html>
